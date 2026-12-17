@@ -1,0 +1,1069 @@
+# POP & PEARL — A SHAKE-IT-YOURSELF BUBBLE TEA SHOP WEBSITE
+## Master Build Prompt — Free Tool Edition
+
+You are an expert frontend developer, creative developer and interaction designer. Your task is to build a complete, polished, interactive one-page website for a fictional bubble tea shop called **Pop & Pearl**.
+
+The goal is to create an enjoyable, visually distinctive bubble tea experience where visitors make their own drink through a series of satisfying interactive actions.
+
+This is a business website, not a personal portfolio. Do not mention any person, designer, developer, "my work" or "my projects" anywhere on the website.
+
+---
+
+# 1. THE CORE EXPERIENCE
+
+The page should feel like an interactive bubble tea counter.
+
+Visitors should be able to:
+
+1. Choose a bubble tea flavour.
+2. Drop tapioca pearls into a large transparent cup.
+3. Pour tea into the cup.
+4. Pour milk and watch it swirl through the tea.
+5. Seal the cup.
+6. Pick up the cup and shake it until the drink mixes.
+7. Push a straw through the seal and experience a satisfying **POP**.
+8. Receive a finished drink with a printed sticker and an "Order up!" message.
+
+The straw POP is the signature moment. It should feel crunchy, satisfying and deliberate: the seal dents, holds for a brief moment, then bursts open.
+
+An order ticket should build as the visitor progresses, showing the selected flavour, extras, sugar level, ice preference and accurate total price.
+
+The final experience should feel like a little interactive game combined with a real business website.
+
+**Priorities, in order:**
+- Excellent visual design.
+- A functional, enjoyable interaction.
+- Convincing animations and physics.
+- Responsive layout.
+- Clean, understandable implementation.
+
+Do not sacrifice functionality just to create a visually impressive screenshot.
+
+---
+
+# 2. IMPORTANT BUILD CONSTRAINTS
+
+## Free resources only
+
+This project must be achievable without paid subscriptions or paid services.
+
+Do not use:
+- Higgsfield.
+- Paid image-generation services.
+- Paid background-removal tools.
+- Paid stock-photo services.
+- Paid APIs.
+- Services requiring a credit card to access a free trial.
+- Paid animation or component libraries.
+
+Do not ask the user to purchase credits or subscribe to anything.
+
+## Visual assets
+
+The original concept uses product photography, but this version must create its own visual assets directly in code.
+
+Use:
+- SVG illustrations.
+- CSS shapes and styling.
+- Canvas drawing.
+- Procedural textures and patterns.
+- CSS animations.
+- JavaScript-generated visual effects.
+
+Create convincing illustrated versions of:
+- Glass tea pitcher.
+- Stainless steel milk jug.
+- Bubble tea sealing machine.
+- Bowl of tapioca pearls.
+- Individual tapioca pearl.
+- Pink bubble tea straw.
+- Brown sugar syrup jar.
+- Bowl of popping boba.
+- Bowl of lychee jelly.
+- Jug of cheese foam.
+- Tea tin.
+- Matcha bowl and bamboo whisk.
+- Taro root.
+- Mango.
+- Strawberries.
+- Pink takeaway bag.
+
+The illustrations should share one consistent visual style: soft product illustration, subtle depth, warm shadows, clean shapes and a playful modern bubble tea identity.
+
+Do not use generic emoji as replacements for these illustrations.
+
+Create reusable SVG components or drawing functions wherever practical. The same illustrations should be reusable in the menu, counter and order ticket.
+
+If you use any external visual resource, it must be genuinely free to use, require no payment details, and have a clear usage licence. However, external images are optional. The website must remain complete without them.
+
+## Technology
+
+Preferred implementation:
+- HTML.
+- CSS.
+- Vanilla JavaScript.
+- Canvas for the interactive cup.
+- Matter.js 0.19 for physics, if it can be loaded reliably from a free source.
+
+No framework or build step is required for the intended implementation.
+
+If your environment imposes a framework or a different project structure, explain that limitation before changing the architecture. Do not silently replace the intended implementation.
+
+Do not introduce a backend, authentication, database, payment provider or external API. This is a self-contained frontend demonstration, not a live ordering system.
+
+## Environment awareness
+
+Before implementing:
+1. Inspect the development environment and its available capabilities.
+2. Determine how files are created, previewed and tested.
+3. Identify whether external scripts and fonts can be loaded.
+4. Determine whether a local browser preview is available.
+5. Work within the capabilities that actually exist.
+
+Do not claim to have accessed tools, generated files, opened a browser or tested interactions unless you genuinely did so.
+
+If a feature cannot be implemented in the current environment, explain the limitation and provide the best functional alternative.
+
+---
+
+# 3. BUSINESS CONFIGURATION
+
+Put all business information in one easily editable BUSINESS object.
+
+BUSINESS:
+- Name: Pop & Pearl
+- Tagline: "Bubble tea, shaken by you."
+- Short line: "Fresh-brewed tea, chewy pearls and real milk. Shaken to order."
+- Address: 8 Lantern Lane (placeholder)
+- Hours: Open daily 11am-9pm (placeholder)
+- Phone: 000 000 0000 (placeholder)
+- Email: hello@popandpearl.example (placeholder)
+- Instagram: @popandpearl (placeholder)
+
+Currency:
+- Use one CURRENCY constant.
+- Currency symbol: $
+
+All prices must use this constant and display two decimal places.
+
+Logo:
+If no logo is supplied, create a text wordmark:
+"Pop & Pearl"
+Use Instrument Serif, with the ampersand in italic boba pink.
+
+All business information must be easy to change without searching through the entire codebase.
+
+---
+
+# 4. PROJECT STRUCTURE
+
+Create a project called `bubbletea`.
+
+Preferred structure:
+
+bubbletea/
+  index.html
+  assets/
+    props/
+  vendor/
+    matter.min.js
+
+All custom illustrations can be embedded directly in the HTML or stored as reusable SVG files in assets/props/.
+
+Use Matter.js 0.19 if practical. Prefer a free CDN or a locally stored copy from a reputable source. If external loading is unreliable, implement a lightweight custom physics alternative rather than leaving the interaction broken.
+
+The website should be easy to run and inspect.
+
+---
+
+# 5. VISUAL DESIGN
+
+## Background
+
+Use a warm milk-tea cream background:
+
+`#f6ece0`
+
+Add a subtle pearl-dot pattern:
+- Dots approximately 14px.
+- Colour `#3a2218`.
+- Approximately 5% opacity.
+- 64px grid spacing.
+- Alternate rows offset.
+
+Add a soft white glow behind the central cup to make it the visual focal point.
+
+## Colour palette
+
+- Ink: `#2a1a12`
+- Muted text: `#7a6455`
+- Boba pink: `#ff6f91`
+- Pearl brown: `#3a2218`
+- Taro lilac: `#b9a3e3`
+- Matcha green: `#8fb35a`
+- Paper: `#fffaf3`
+
+Keep the palette consistent throughout the site.
+
+Avoid excessive gradients, generic glassmorphism, random decorative cards and unnecessary visual effects.
+
+The design should feel like a carefully art-directed independent bubble tea brand.
+
+## Typography
+
+Main font:
+- Instrument Serif from Google Fonts.
+- Use regular and italic weights.
+- Headlines, drink names, prices, ticket headings, buttons and handwritten-style hints.
+
+Supporting font:
+- Satoshi from Fontshare if it loads reliably.
+- Otherwise use a clean system sans-serif fallback.
+- Body copy, labels, small uppercase text, ticket details and footer.
+
+Typography should have a clear hierarchy and plenty of breathing room.
+
+## Buttons
+
+Buttons should resemble soft, squishy jelly sweets.
+
+- Fully rounded.
+- A 5px darker shadow underneath.
+- On press, scale to 0.96 and sink approximately 3px.
+- Use three styles: ink, boba pink and paper.
+
+Make interactions feel tactile without over-animating every element.
+
+---
+
+# 6. PAGE LAYOUT
+
+The desktop page should fit comfortably on a laptop screen.
+
+## Top navigation
+
+Left:
+- Pop & Pearl wordmark.
+
+Centre:
+- Menu.
+- About.
+- Visit.
+- Order.
+
+Right:
+- Sound on/off toggle.
+- Paper-style "Order ahead ↗" button linking to the phone number or email.
+
+## Main heading
+
+Centred and compact.
+
+Small uppercase label:
+"HAND-SHAKEN BUBBLE TEA"
+
+Main tagline:
+"Bubble tea, shaken by you."
+
+Make "shaken by you." italic and boba pink.
+
+Supporting instruction:
+"Pick a flavour, drop in the pearls, pour, seal and shake. Then pop the straw."
+
+## Main counter: three columns
+
+### Left column — The Bar
+
+Display:
+- Bowl of tapioca pearls.
+- Tea pitcher.
+- Milk jug.
+- Pink straw.
+
+These should be draggable interactive objects.
+
+### Middle column — The Cup
+
+This is the main focal point.
+
+Display:
+- Large transparent bubble tea cup.
+- Round paper coaster.
+- Sealing machine to the right.
+- Step rail underneath.
+
+The step rail:
+
+1. Pearls
+2. Tea
+3. Milk
+4. Seal
+5. Shake
+6. Pop
+
+The current step should be highlighted in pink. Completed steps should receive a checkmark.
+
+### Right column — Order Ticket
+
+Display:
+- Order ticket.
+- "Next step ↗" pink button.
+- "Start over" paper button.
+
+The ticket should update as the visitor makes the drink.
+
+## Ingredient shelf
+
+Below the main counter, create a frosted white shelf with two groups.
+
+FLAVOUR:
+- Classic.
+- Brown Sugar.
+- Matcha.
+- Taro.
+- Mango.
+- Strawberry.
+
+Each flavour should have:
+- Its illustration.
+- Its name.
+- Its price.
+
+EXTRAS:
+- Popping boba.
+- Lychee jelly.
+- Cheese foam.
+
+Also include:
+
+SUGAR:
+- 0%
+- 25%
+- 50%
+- 75%
+- 100%
+
+ICE:
+- None.
+- Less.
+- Regular.
+
+Flavour and extra selections must update the ticket and total immediately.
+
+## Instruction hint
+
+A handwritten-style pink italic hint should always explain the next action.
+
+Examples:
+- "drag the pearls in ↘"
+- "now pour the tea ↘"
+- "add the milk ↘"
+- "seal it ↘"
+- "now shake it!"
+- "stab the straw ↓"
+
+## Footer
+
+Main line:
+"DROP IT · POUR IT · SHAKE IT · POP IT"
+
+Supporting line:
+Address, hours and Instagram from BUSINESS.
+
+---
+
+# 7. THE CENTRAL CUP
+
+Draw the cup directly in code.
+
+It should be:
+- Tall.
+- Transparent.
+- Slightly narrower at the bottom.
+- A clear plastic takeaway cup.
+- Thin rim.
+- Soft vertical highlight streaks.
+- Faint side reflection.
+- Two thin ridges near the base.
+
+Visitors must be able to see everything inside it.
+
+Drawing order:
+1. Drink body.
+2. Milk swirls.
+3. Brown sugar stripes.
+4. Pearls, ice and extras.
+5. Liquid surface.
+6. Front highlights and reflections.
+
+Use Canvas for the cup and its contents.
+
+Handle devicePixelRatio, capped at 2.
+
+Aim for smooth 60fps performance on laptop and mobile.
+
+## Physics
+
+Use Matter.js for the interactive ingredients if possible.
+
+The cup interior should have:
+- Two slanted side walls.
+- One floor.
+- A top boundary after sealing.
+
+When the cup moves, its collision boundaries must move with it.
+
+Use appropriate body positioning and velocity transfer so the ingredients react to shaking rather than passing through the walls.
+
+If Matter.js is unavailable, implement a simpler but reliable custom physics system.
+
+The priority is that ingredients remain inside the cup and react convincingly.
+
+---
+
+# 8. THE SIX INTERACTIVE STEPS
+
+Every step must be achievable manually OR through the "Next step" button.
+
+The interface must remain usable with a keyboard. Do not make drag-and-drop the only way to complete an action.
+
+## Step 0 — Choose flavour
+
+Classic milk tea is selected by default.
+
+Selecting a flavour changes:
+- Tea colour.
+- Mixed drink colour.
+- Drink name.
+- Description.
+- Price.
+- Menu selection state.
+
+The flavour can be changed any time before sealing.
+
+## Step 1 — Pearls
+
+The visitor drags the pearl bowl over the cup.
+
+The bowl tilts and approximately 40 pearls tumble out.
+
+Pearls should:
+- Be physics circles.
+- Have a radius of approximately 9px.
+- Bounce and roll.
+- Settle at the bottom.
+- Have slightly varied rotation and size.
+- Produce subtle clicking sounds.
+
+If Brown Sugar is selected, the syrup jar should also pour.
+
+Dark caramel tiger stripes should appear along the inside walls of the cup.
+
+If selected, extras drop in after the pearls:
+
+Popping boba:
+- Shiny red translucent spheres.
+- Small white highlights.
+- Physics bodies.
+
+Lychee jelly:
+- Soft translucent pale cubes.
+- Physics bodies.
+
+## Step 2 — Tea
+
+The visitor drags the tea pitcher toward the cup.
+
+When the spout gets near the cup:
+- The pitcher tilts automatically to approximately 55 degrees.
+- A wobbly tea stream appears.
+- The liquid level rises to approximately 55%.
+- The pitcher returns to its original position when released.
+
+The liquid surface should behave dynamically.
+
+Preferred implementation:
+- A row of approximately 32 spring-connected points.
+- Ripples where the stream hits.
+- Sloshing when the cup moves.
+
+Pearls should sink and remain near the bottom.
+
+If ice is selected:
+- Add 5–7 translucent ice cubes.
+- Draw them in code.
+- Make them float near the liquid surface.
+
+## Step 3 — Milk
+
+The visitor drags the milk jug toward the cup.
+
+The milk should pour similarly to the tea.
+
+Create soft white plumes that:
+- Curl and billow down through the tea.
+- Use translucent particles or blobs.
+- Move through a gentle swirling noise field.
+- Stay clipped inside the liquid area.
+
+The liquid level rises to approximately 80%.
+
+If cheese foam is selected:
+- Pour it last.
+- Create a thick white foam cap.
+- Keep the foam near the top of the drink.
+
+The effect should resemble milk swirling through freshly brewed tea.
+
+## Step 4 — Seal
+
+The visitor can:
+- Click the sealing machine.
+- Or drag the cup into the machine.
+
+The sealing machine handle presses down.
+
+Include:
+- Heavy mechanical clunk.
+- Short hiss.
+- Slight cup movement.
+- Shiny plastic film appearing across the cup opening.
+
+The film should be slightly domed and have a bright highlight.
+
+Add a repeating pattern of tiny pink pearls and the Pop & Pearl name.
+
+## Step 5 — Shake
+
+Now the cup becomes draggable.
+
+The visitor grabs the cup and shakes it.
+
+The cup:
+- Follows the pointer.
+- Tilts in the direction of movement.
+- Reacts naturally when released.
+
+The ingredients:
+- Crash around inside the cup.
+- Bounce and collide.
+- Remain inside the cup.
+
+The liquid:
+- Sloshes up the walls.
+- Gradually blends.
+
+Create a "MIXED 0%" meter.
+
+The meter should fill based on the acceleration of the cup.
+
+Strong shaking for approximately 2–3 seconds should achieve 100%.
+
+As the drink mixes:
+- Tea and milk blend into one colour.
+- Separate layers disappear.
+- Brown sugar stripes soften into marbling.
+- A band of tiny foam bubbles forms underneath the seal.
+
+The ticket should make subtle rattling sounds during strong shaking.
+
+On phones, include a "Shake your phone" button using DeviceMotion where supported.
+
+Request permission appropriately on iOS.
+
+Do not rely exclusively on DeviceMotion. Manual shaking must always work.
+
+At 100%:
+- Show "Perfectly shaken ✓".
+- Spring the cup back onto the coaster.
+- Change the hint to the straw instruction.
+
+## Step 6 — THE POP
+
+This is the most important moment in the experience.
+
+The visitor drags the straw.
+
+When the straw is above the cup:
+- It stands upright.
+- Its angled tip points down.
+- It hovers above the seal.
+
+When pushed down:
+- The seal dents under the straw.
+- The dimple becomes deeper and wider.
+- The printed pattern bends with the film.
+- The cup squashes slightly.
+
+Hold this tension briefly.
+
+When the straw reaches full depth, or is pushed down quickly:
+
+THE POP.
+
+Create:
+- A sharp, satisfying POP sound.
+- Plastic film tearing into 5–6 flaps.
+- Straw plunging into the cup.
+- A few droplets jumping out.
+- Liquid surface ripples.
+- A short cup jolt.
+- A brief 6px screen shake.
+- Short phone vibration where supported.
+
+Clicking or pressing Enter on the straw should also trigger the complete POP sequence.
+
+The part of the straw inside the drink should appear slightly shifted and tinted, as if viewed through liquid.
+
+Immediately afterwards:
+
+A printed sticker slaps onto the front of the cup with a small bounce.
+
+The sticker should contain:
+- Drink name.
+- Sugar level.
+- Ice preference.
+- Order number.
+- Small CSS-generated barcode.
+
+Then open the "Order up!" note.
+
+## Bonus — Sip
+
+After the POP, allow the visitor to press and hold the cup to sip.
+
+The drink level slowly drops.
+
+Pearls near the straw should be sucked up one by one and disappear through the top of the straw.
+
+Add a soft slurp sound.
+
+When empty, display:
+"refill? ↻"
+
+The visitor can press Start over to make another drink.
+
+---
+
+# 9. SOUND DESIGN
+
+Create sounds using the Web Audio API.
+
+Do not require external audio files.
+
+Sounds:
+- Pearl clicks.
+- Soft filtered pouring noise.
+- Sealing machine clunk.
+- Sealing hiss.
+- Shaking rattles.
+- Slurp.
+- POP.
+
+The POP should be the loudest and most satisfying sound.
+
+Create it with:
+- A short bright burst of noise.
+- A quick low-frequency thud.
+- A crisp transient.
+
+Sound must only start after the visitor's first interaction.
+
+Include a sound toggle in the top navigation.
+
+Respect the toggle everywhere.
+
+---
+
+# 10. THE ORDER TICKET
+
+The ticket should resemble a small printed takeaway receipt.
+
+Design:
+- Paper colour.
+- Slight -1 degree rotation.
+- Rounded corners.
+- Dotted perforation line near the top.
+
+Heading:
+Pop & Pearl
+
+Subheading:
+"ORDER Nº 001 · FOR PICKUP"
+
+As the visitor progresses, print ticket lines with dotted leaders and prices.
+
+Example:
+
+Classic Milk Tea ........ $5.50
+
+Tapioca pearls ........ included
+
+Popping boba ........ $0.75
+
+Sugar 50% · Less ice
+
+Print lines progressively, like a real ticket printer.
+
+Add a small ticket jolt whenever a new line prints.
+
+Footer:
+- STEP 0/6.
+- TOTAL $5.50.
+
+The total must always be accurate.
+
+Start over:
+- Clears the ticket.
+- Resets every step.
+- Removes the previous ingredients.
+- Returns an empty cup.
+- Increments the order number.
+
+---
+
+# 11. THE MENU
+
+Put all menu information in one MENU object.
+
+## Flavours
+
+| Flavour | Price | Tea colour | Mixed colour | Description |
+|---|---:|---|---|---|
+| Classic Milk Tea | $5.50 | #9a5a2e | #c79a73 | Strong black tea, fresh milk, chewy pearls. |
+| Brown Sugar | $6.00 | #7a3f1d | #c48e62 | Slow-cooked brown sugar syrup and fresh milk, with tiger stripes. |
+| Matcha | $6.25 | #6f9a3c | #a9c785 | Stone-ground matcha, whisked smooth. |
+| Taro | $6.00 | #8e6cc7 | #c3aee6 | Creamy, nutty and naturally purple. |
+| Mango | $5.75 | #f2a531 | #f7c873 | Ripe mango and green tea, bright and sunny. |
+| Strawberry | $5.75 | #e8577a | #f5a8bb | Fresh strawberries and milk. Pink, obviously. |
+
+## Extras
+
+| Extra | Price | Description |
+|---|---:|---|
+| Tapioca pearls | Included | Always included. |
+| Popping boba | $0.75 | Little bursts of strawberry. |
+| Lychee jelly | $0.75 | Soft, sweet and floral. |
+| Cheese foam | $1.00 | A salty-sweet cream cap. |
+
+All prices must use the CURRENCY constant and display two decimal places.
+
+The ticket total must always add up correctly.
+
+Tapioca pearls are always included.
+
+All other extras must be optional and selectable.
+
+Changing flavour or extras must update the total immediately.
+
+---
+
+# 12. ORDER UP!
+
+After the straw POP, show a note that slides into view.
+
+Design:
+- Paper-style background.
+- Dashed pink border.
+- Takeaway bag illustration in one corner.
+
+Contents:
+
+Label:
+"ORDER UP!"
+
+Heading:
+"Your [drink name] is ready."
+
+Order summary:
+- Selected flavour.
+- Selected extras.
+- Sugar.
+- Ice.
+- Total.
+
+Business message:
+"Come and grab one for real at [address]. We're [hours]."
+
+Signoff:
+"Shaken with love"
+
+Signed:
+"The Pop & Pearl team"
+
+Buttons:
+- Order ahead — pink.
+- Make another — paper.
+
+Order ahead links to the configured phone number or email.
+
+This is a frontend demonstration. Do not claim an order has actually been placed or introduce a fake payment process.
+
+Close the note with:
+- X button.
+- Escape key.
+- Click outside.
+
+Closing the note leaves the finished drink on the counter so the visitor can sip it.
+
+---
+
+# 13. TOP NAVIGATION INTERACTIONS
+
+Menu:
+Open a menu panel resembling a laminated menu board.
+
+Display:
+- Every flavour.
+- Every extra.
+- Illustrations.
+- Descriptions.
+- Prices.
+
+Selecting a flavour from the menu updates the drink and closes the panel.
+
+About:
+Show this copy:
+
+"We're a small bubble tea shop. Tea brewed fresh every few hours, pearls cooked every morning, and every drink shaken by hand."
+
+Visit:
+Show:
+- Address.
+- Hours.
+- Phone.
+
+Order:
+Automatically move the drink through every remaining step, one after another, ending with the POP.
+
+This is the "make it for me" mode.
+
+It should be useful for visitors who want to see the experience without manually performing every action.
+
+---
+
+# 14. RESPONSIVE DESIGN
+
+## Desktop
+
+At 1440px:
+- Three-column counter.
+- Large central cup.
+- Ingredients on the left.
+- Order ticket on the right.
+- Ingredient shelf below.
+
+The whole counter should fit comfortably on a laptop screen.
+
+## Tablet
+
+Below 1100px:
+- Bar props sit in a row above the cup.
+- Ticket sits beside the cup where space permits.
+
+## Mobile
+
+Below 700px:
+- Heading.
+- Cup and step rail.
+- Bar props in one row.
+- Ingredient shelf with horizontal scrolling.
+- Ticket underneath.
+- Navigation buttons move to a second row.
+
+Every drag must work with a finger.
+
+Use `touch-action: none` in the cup interaction area so shaking does not scroll the page.
+
+Do not introduce horizontal page scrolling.
+
+The mobile layout must still make the cup the visual centrepiece.
+
+---
+
+# 15. ACCESSIBILITY
+
+- Use real buttons for controls.
+- Provide accessible names for interactive elements.
+- Add aria-labels to draggable props.
+- Support keyboard navigation.
+- Ensure visible focus outlines.
+- Provide keyboard alternatives to drag interactions.
+- Maintain adequate colour contrast.
+- Respect `prefers-reduced-motion`.
+
+For reduced motion:
+- Keep all features available.
+- Provide a Shake button that instantly mixes the drink.
+- Disable the screen shake.
+- Reduce unnecessary decorative animation.
+
+Do not make the experience inaccessible just because it is playful.
+
+---
+
+# 16. QUALITY ASSURANCE
+
+Do not finish after generating a visually appealing first screen.
+
+The implementation must be tested.
+
+## Viewport checks
+
+Test:
+- 1440 × 900.
+- 1024 × 768.
+- 390 × 844.
+
+Check:
+- No horizontal overflow.
+- No clipped content.
+- Cup remains visible.
+- Controls remain accessible.
+- Entire counter is usable on laptop.
+- Mobile layout is comfortable.
+
+## Interaction checks
+
+Complete one drink manually:
+1. Select flavour.
+2. Drop pearls.
+3. Pour tea.
+4. Pour milk.
+5. Seal.
+6. Shake to 100%.
+7. Pop the straw.
+8. Sip.
+
+Then:
+- Test the Order button.
+- Test Start over.
+- Try every flavour.
+- Try every extra.
+- Change sugar and ice.
+- Verify every ticket total.
+- Verify the order number increments.
+- Test the sound toggle.
+- Test keyboard alternatives.
+
+## Physics checks
+
+- No pearl escapes the cup.
+- Pearls settle toward the bottom.
+- Ice floats.
+- Ingredients react when the cup is shaken.
+- Cup boundaries move with the cup.
+- Ingredients do not pass through the cup walls.
+
+## Performance checks
+
+- Smooth animation.
+- No unnecessary rendering loops.
+- No obvious memory leaks.
+- No console errors.
+- No broken external resources.
+
+## Final report
+
+When finished, provide:
+- What was implemented.
+- What was tested.
+- What works.
+- What is incomplete.
+- Any known limitations.
+
+Do not say something was tested if it was only inspected in source code.
+
+If browser preview is available, open the finished website and test it.
+
+---
+
+# 17. IMPLEMENTATION APPROACH
+
+Work in small, deliberate milestones.
+
+Do not attempt to generate the entire experience in one enormous unverified implementation pass.
+
+### Milestone 1 — Visual foundation
+
+Build:
+- Page layout.
+- Brand identity.
+- Typography.
+- Navigation.
+- Counter layout.
+- SVG illustrations.
+- Central cup.
+- Responsive foundation.
+
+Verify the visual foundation before moving forward.
+
+### Milestone 2 — Drink-making mechanics
+
+Implement:
+- Flavour selection.
+- Pearls.
+- Tea pouring.
+- Milk pouring.
+- Extras.
+- Liquid effects.
+- Physics.
+
+Verify each interaction before proceeding.
+
+### Milestone 3 — Finishing experience
+
+Implement:
+- Sealing.
+- Shaking.
+- Mixed percentage.
+- Straw POP.
+- Sticker.
+- Order up note.
+- Sip interaction.
+- Sound effects.
+
+### Milestone 4 — Ordering and refinement
+
+Implement:
+- Order ticket.
+- Accurate prices.
+- Menu panel.
+- About and Visit panels.
+- Order automation.
+- Start over.
+- Accessibility.
+- Responsive refinements.
+
+### Milestone 5 — Final verification
+
+Run the quality checks above.
+
+Fix actual defects rather than simply reporting them.
+
+---
+
+# 18. FINAL CREATIVE DIRECTION
+
+The final website should feel like a small, thoughtfully designed bubble tea shop brought to life.
+
+It should be:
+- Playful without looking childish.
+- Elegant without feeling corporate.
+- Interactive without being confusing.
+- Visually rich without being cluttered.
+- Technically interesting without feeling like a developer demo.
+
+The central cup should command attention.
+
+The illustrations should feel cohesive.
+
+The animations should feel tactile.
+
+The POP should be memorable.
+
+The order ticket should make the experience feel like a real shop.
+
+Most importantly, make the website feel like something people would genuinely enjoy playing with.
+
+**Build Pop & Pearl. Drop it. Pour it. Shake it. Pop it.**

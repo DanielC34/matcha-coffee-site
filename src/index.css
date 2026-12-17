@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #f6ece0;
+  --ink: #2a1a12;
+  --muted: #7a6455;
+  --boba-pink: #ff6f91;
+  --boba-pink-deep: #d94a6d;
+  --pearl-brown: #3a2218;
+  --taro-lilac: #b9a3e3;
+  --matcha-green: #8fb35a;
+  --paper: #fffaf3;
+  --paper-deep: #e2d3c0;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #f6ece0;
+    background-image:
+      radial-gradient(circle, rgba(58, 34, 24, 0.05) 7px, transparent 7.5px),
+      radial-gradient(circle, rgba(58, 34, 24, 0.05) 7px, transparent 7.5px);
+    background-size: 64px 128px;
+    background-position: 0 0, 32px 64px;
+    min-height: 100vh;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--boba-pink);
+    outline-offset: 3px;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+/* Soft, squishy jelly sweet buttons */
+.jelly-btn {
+  position: relative;
+  border-radius: 9999px;
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    opacity 150ms ease;
+  user-select: none;
+  cursor: pointer;
+}
+
+.jelly-btn-pink {
+  background-color: var(--boba-pink);
+  color: #fffaf3;
+  box-shadow: 0 5px 0 #d54b6e;
+  border: 1.5px solid #e45679;
+}
+.jelly-btn-pink:hover:not(:disabled) {
+  background-color: #ff7c9b;
+}
+.jelly-btn-pink:active:not(:disabled) {
+  transform: translateY(3px) scale(0.96);
+  box-shadow: 0 2px 0 #d54b6e;
+}
+
+.jelly-btn-ink {
+  background-color: var(--ink);
+  color: #fffaf3;
+  box-shadow: 0 5px 0 #140b07;
+  border: 1.5px solid #1f120c;
+}
+.jelly-btn-ink:hover:not(:disabled) {
+  background-color: #3a2419;
+}
+.jelly-btn-ink:active:not(:disabled) {
+  transform: translateY(3px) scale(0.96);
+  box-shadow: 0 2px 0 #140b07;
+}
+
+.jelly-btn-paper {
+  background-color: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 5px 0 #dccbb6;
+  border: 1.5px solid #e4d5c3;
+}
+.jelly-btn-paper:hover:not(:disabled) {
+  background-color: #ffffff;
+}
+.jelly-btn-paper:active:not(:disabled) {
+  transform: translateY(3px) scale(0.96);
+  box-shadow: 0 2px 0 #dccbb6;
+}
+
+.jelly-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Ticket jolt & screen pop shake */
+@keyframes ticket-jolt {
+  0% {
+    transform: rotate(-1deg) translateY(0);
+  }
+  35% {
+    transform: rotate(-1.5deg) translateY(3px);
+  }
+  70% {
+    transform: rotate(-0.7deg) translateY(-1px);
+  }
+  100% {
+    transform: rotate(-1deg) translateY(0);
+  }
+}
+
+.animate-ticket-jolt {
+  animation: ticket-jolt 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pop-screen-shake {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-5px, 6px);
+  }
+  45% {
+    transform: translate(5px, -4px);
+  }
+  70% {
+    transform: translate(-3px, 3px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.animate-screen-pop {
+  animation: pop-screen-shake 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sticker-slap {
+  0% {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.25);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-1.5deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-2deg) scale(1);
+  }
+}
+
+.animate-sticker-slap {
+  animation: sticker-slap 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-gentle-bob {
+  animation: gentle-bob 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-screen-pop,
+  .animate-gentle-bob,
+  .animate-ticket-jolt {
+    animation: none !important;
+  }
+  .jelly-btn {
+    transition: background-color 120ms ease;
+  }
+}
+
+/* Custom subtle horizontal scrollbar for mobile shelf */
+.shelf-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(58, 34, 24, 0.2) transparent;
+}
+.shelf-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.shelf-scroll::-webkit-scrollbar-thumb {
+  background: rgba(58, 34, 24, 0.18);
+  border-radius: 9999px;
+}
